@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+        <a href="/">Home</a>
+        <a href="/form">Form</a>
+        <a href="/data">Data</a>
+    </nav>
+
+    <div class="container">
+        <h2>User Form</h2>
+        <form method="POST">
+            <label>Name:</label>
+            <input type="text" name="name" required><br>
+
+            <label>Email:</label>
+            <input type="email" name="email" required><br>
+
+            <label>Number:</label>
+            <input type="number" name="number" required><br>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        {% if submitted %}
+            <h3>Submitted Data:</h3>
+            <p><b>Name:</b> {{ name }}</p>
+            <p><b>Email:</b> {{ email }}</p>
+            <p><b>Number:</b> {{ number }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
